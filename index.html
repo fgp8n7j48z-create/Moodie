@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moodie 🎀</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffe4ef, #f8e8ff);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #4a3040;
+    }
+
+    .app {
+      width: 92%;
+      max-width: 430px;
+      background: white;
+      border-radius: 28px;
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+    }
+
+    .logo {
+      font-size: 50px;
+      margin-bottom: 5px;
+    }
+
+    h1 {
+      margin: 0;
+      color: #e56b9f;
+      font-size: 32px;
+    }
+
+    .subtitle {
+      margin: 8px 0 25px;
+      color: #8b7180;
+    }
+
+    .question {
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 18px;
+    }
+
+    .moods {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    button {
+      border: none;
+      border-radius: 18px;
+      padding: 16px 10px;
+      font-size: 16px;
+      background: #fff0f6;
+      color: #573b4b;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.03);
+      background: #ffd9ea;
+    }
+
+    .result {
+      display: none;
+      margin-top: 25px;
+      padding: 20px;
+      background: #fff4f8;
+      border-radius: 20px;
+    }
+
+    .result h2 {
+      color: #e56b9f;
+    }
+
+    .back {
+      margin-top: 15px;
+      background: #e56b9f;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="app">
+
+    <div class="logo">🎀</div>
+
+    <h1>Moodie</h1>
+
+    <p class="subtitle">
+      خلي Moodie يختارلك حاجة تناسب مزاجك اليوم ✨
+    </p>
+
+    <div id="home">
+
+      <div class="question">
+        كيف حاسة اليوم؟ 🥹
+      </div>
+
+      <div class="moods">
+
+        <button onclick="showResult('romantic')">
+          💗 رومانسية
+        </button>
+
+        <button onclick="showResult('sad')">
+          😭 زعلانة
+        </button>
+
+        <button onclick="showResult('bored')">
+          😴 طفشانة
+        </button>
+
+        <button onclick="showResult('naughty')">
+          😈 مشاغبة
+        </button>
+
+        <button onclick="showResult('cute')">
+          🧸 نبي حاجة حلوة
+        </button>
+
+        <button onclick="showResult('movie')">
+          🎬 نبي فيلم
+        </button>
+
+        <button onclick="showResult('personality')">
+          🧠 نبي نعرف شخصيتي
+        </button>
+
+      </div>
+
+    </div>
+
+    <div id="result" class="result">
+
+      <h2 id="resultTitle"></h2>
+
+      <p id="resultText"></p>
+
+      <button class="back" onclick="goBack()">
+        💗 نبي نختار مزاج ثاني
+      </button>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    function showResult(mood) {
+
+      const home = document.getElementById("home");
+      const result = document.getElementById("result");
+      const title = document.getElementById("resultTitle");
+      const text = document.getElementById("resultText");
+
+      const results = {
+
+        romantic: {
+          title: "💗 Moodie يقول...",
+          text: "اليوم جوّك رومانسي 🥹💕 خلي قلبك يعيش اللحظة... عندنا اختبار حب مناسب ليك قريبًا!"
+        },
+
+        sad: {
+          title: "🫂 تعالي هنا",
+          text: "واضح إن Moodie حاس بيك اليوم 🥺💗 خذي نفس عميق، وتذكري إن الأيام الثقيلة تعدّي."
+        },
+
+        bored: {
+          title: "😴 طفش؟ عندنا الحل!",
+          text: "Moodie يقترح عليك حاجة تكسر الملل 🎀 قريبًا بنعطيك ألعاب واختبارات وأفكار حسب مزاجك."
+        },
+
+        naughty: {
+          title: "😈 أووووه...",
+          text: "واضح إن اليوم مش يوم الهدوء 😂🔥 Moodie عنده أفكار تناسب الجو المشاغب."
+        },
+
+        cute: {
+          title: "🧸 جرعة كيوت!",
+          text: "محتاجة حاجة تفرحك؟ 🥹🎀 Moodie اختارلك جرعة صغيرة من الأشياء الحلوة."
+        },
+
+        movie: {
+          title: "🎬 Movie Time!",
+          text: "Moodie بيختارلك فيلم حسب مزاجك 🍿💕 قريبًا بنخلو الاقتراحات أذكى وأدق."
+        },
+
+        personality: {
+          title: "🧠 خلينا نكتشف شخصيتك!",
+          text: "عندنا اختبار شخصية صغير مخبي لك 👀✨ قريبًا Moodie بيعطيك نتيجة خاصة تقدري تشاركيها مع أصحابك."
+        }
+
+      };
+
+      title.textContent = results[mood].title;
+      text.textContent = results[mood].text;
+
+      home.style.display = "none";
+      result.style.display = "block";
+    }
+
+    function goBack() {
+
+      document.getElementById("result").style.display = "none";
+      document.getElementById("home").style.display = "block";
+
+    }
+
+  </script>
+
+</body>
+</html>
